@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap-Filler Bio.</title>
+<meta name="description" content="哺乳類の試験に進む前に、判断の材料を。イベリアトゲイモリの受精卵とAIによる、探索段階の発生毒性スクリーニング。研究者による事業化チームです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071D56; --navy2:#0d3a74; --teal:#117E98; --teal-d:#0c6179; --light:#CBE6E8;
+  --bg:#fff; --soft:#F4F8F9; --text:#16202e; --muted:#5b6675; --line:#dde6e9;
+  --sh:0 1px 2px rgba(7,29,86,.04), 0 8px 24px rgba(7,29,86,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  line-height:1.9;font-size:16px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+header img{height:32px;display:block}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--navy);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border-radius:999px;font-weight:700;
+  padding:14px 30px;box-shadow:var(--sh);transition:background .2s}
+.btn:hover{background:var(--navy)}
+.btn.sm{padding:9px 20px;font-size:14px}
+.lang{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--navy)!important;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--teal) 100%);color:#fff;
+  padding:84px 0 150px;position:relative;overflow:hidden}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--light);
+  border:1px solid rgba(203,230,232,.5);border-radius:999px;padding:5px 16px;margin:0 0 24px}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.38;margin:0 0 20px;font-weight:700;letter-spacing:.01em}
+.hero .lede{font-size:clamp(16px,1.7vw,19px);margin:0 0 14px;max-width:720px;opacity:.95}
+.hero .limit{font-size:15px;margin:0 0 32px;color:var(--light)}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chips span{font-size:13px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);
+  border-radius:8px;padding:6px 14px}
+
+/* flow card overlapping hero */
+.flowwrap{margin-top:-110px;position:relative;z-index:5}
+figure.flow{margin:0;background:#fff;border-radius:16px;padding:10px;box-shadow:var(--sh);border:1px solid var(--line)}
+figure.flow img{display:block;width:100%;height:auto;border-radius:10px}
+figure.flow figcaption{font-size:13px;color:var(--muted);text-align:center;padding:10px 8px 4px}
+
+section{padding:72px 0}
+section.soft{background:var(--soft)}
+h2{color:var(--navy);font-size:clamp(21px,2.3vw,27px);margin:0 0 10px;letter-spacing:.01em}
+h2+.lead{color:var(--muted);margin:0 0 32px;font-size:15px}
+h3.sub{color:var(--navy);font-size:18px;margin:36px 0 10px;padding-left:12px;border-left:4px solid var(--teal)}
+
+/* share box */
+.share{background:#fff;border:2px solid var(--light);border-radius:16px;padding:30px 34px;box-shadow:var(--sh)}
+.share h2{margin-bottom:6px}
+.share ul{margin:18px 0 0;padding-left:1.15em}
+.share li{margin-bottom:10px}
+.share .dl{margin:22px 0 0}
+.share .dl a{font-weight:700;font-size:15px}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--sh)}
+.card h3{margin:0 0 8px;font-size:17px;color:var(--teal);line-height:1.6}
+.card p{margin:0;font-size:15px}
+.card .num{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--teal);margin-bottom:6px}
+
+/* can / cannot */
+.cc{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.cc .box{border-radius:14px;padding:24px 26px;border:1px solid var(--line);background:#fff}
+.cc .box.no{background:#fbfcfc}
+.cc h3{margin:0 0 12px;font-size:17px}
+.cc .box.yes h3{color:var(--teal)}
+.cc .box.no h3{color:var(--muted)}
+.cc ul{margin:0;padding-left:1.15em}
+.cc li{margin-bottom:8px;font-size:15px}
+
+table.hyp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden}
+table.hyp th,table.hyp td{padding:15px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px}
+table.hyp tr:last-child th,table.hyp tr:last-child td{border-bottom:0}
+table.hyp th{background:var(--light);color:var(--navy);width:7.5em;white-space:nowrap;font-weight:700}
+ul.q{padding-left:1.15em;margin:22px 0 0}
+ul.q li{margin-bottom:9px}
+
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));counter-reset:s}
+ol.steps li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;
+  padding:18px;font-size:15px;counter-increment:s;box-shadow:var(--sh)}
+ol.steps li::before{content:"STEP " counter(s,decimal-leading-zero);display:block;color:var(--teal);font-weight:700;
+  font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+.note{color:var(--muted);font-size:14px;margin-top:16px}
+
+.fee{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-top:10px;box-shadow:var(--sh)}
+.fee p{margin:0 0 12px;font-size:15px}
+.fee p:last-child{margin-bottom:0}
+
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:8em 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line);align-items:start}
+.news time{color:var(--teal);font-weight:700;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:2px 9px;margin-right:9px;
+  background:var(--light);color:var(--navy);vertical-align:1px}
+.tag.plan{background:var(--navy);color:#fff}
+
+.team .card h3{color:var(--navy);font-size:16px}
+.team .aff{color:var(--teal);font-size:12.5px;line-height:1.6;margin-bottom:4px}
+.refs{margin:30px 0 0;padding-left:1.15em;color:var(--muted);font-size:14px}
+.refs li{margin-bottom:6px}
+
+/* cta band */
+.cta{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,var(--teal) 100%);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta .lead{color:var(--light);margin-bottom:30px}
+.choices{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));max-width:820px;
+  margin:0 auto 32px;text-align:left}
+.choices div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.32);border-radius:12px;padding:18px 20px;font-size:15px}
+.choices b{display:block;font-size:12px;letter-spacing:.08em;color:var(--light);margin-bottom:5px}
+.cta .sub{font-size:13.5px;color:var(--light);margin-top:20px}
+.cta .sub a{color:#fff}
+
+footer{background:var(--navy);color:#c6d2e4;font-size:13px;padding:34px 0}
+footer p{margin:5px 0}
+footer strong{color:#fff}
+
+@media (max-width:640px){
+  body{font-size:15.5px}
+  nav{display:none}
+  .hero{padding:56px 0 130px}
+  .hero h1{font-size:26px;line-height:1.45}
+  section{padding:56px 0}
+  .flowwrap{margin-top:-96px}
+  .news li{grid-template-columns:1fr;gap:3px}
+  table.hyp th{width:auto}
+  .share{padding:24px 20px}
+  .fee{padding:22px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top"><img src="logo.svg" alt="Gap-Filler Bio."></a>
+    <nav>
+      <a href="#about">概要</a>
+      <a href="#use">こんな方に</a>
+      <a href="#ask">伺いたいこと</a>
+      <a href="#how">進め方と費用</a>
+      <a href="#news">活動</a>
+      <a href="#team">チーム</a>
+      <a class="lang" href="en/">English</a>
+      <a class="btn sm" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">探索段階の発生毒性スクリーニング</p>
+    <h1>哺乳類の試験に進む前に、<br>判断の材料をつくる。</h1>
+    <p class="lede">イベリアトゲイモリの受精卵を24時間連続で撮影し、AI で形の変化を数値にします。四肢を含む形態の異常が、いつ・どの段階で起きたかを捉えます。</p>
+    <p class="limit">規制対応の試験に代わるものではありません。その手前で、次に進める候補を絞り込むためのものです。</p>
+    <div class="acts">
+      <a class="btn" href="#contact">15分オンラインで話す</a>
+      <a class="btn ghost" href="overview.pdf">概要（PDF・1ページ）</a>
+    </div>
+    <div class="chips">
+      <span>四肢をもつ両生類</span>
+      <span>24時間の連続観察 × AI</span>
+      <span>遺伝管理された系統</span>
+      <span>受精卵を届けられる</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap flowwrap">
+  <figure class="flow">
+    <picture>
+      <source media="(max-width: 640px)" srcset="flow_sp.png">
+      <img src="flow.png" alt="遺伝管理された卵を24時間連続で撮影し、AIで形の変化を数値にして、次に進める候補を絞り込むまでの流れの図">
+    </picture>
+    <figcaption>探索の段階で判断の材料をつくり、後段の試験に進めるかどうかの見極めを前倒しします。</figcaption>
+  </figure>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="share">
+      <h2>社内で共有される方へ</h2>
+      <p class="lead">このページを転送される場合は、次の3行をお使いください。</p>
+      <ul>
+        <li>探索の段階で、哺乳類の試験に進める候補を絞り込むための<strong>判断材料をつくる評価系</strong>です。</li>
+        <li>イベリアトゲイモリの受精卵を24時間連続で撮影し、AI で形の変化を数値にします。<strong>魚類の胚では見にくい骨格・四肢</strong>の形成を、個体のまま観察できます。</li>
+        <li><strong>規制対応の試験に代わるものではありません。</strong>社内のご判断にお使いいただく想定です。現在は共同研究として実施しています。</li>
+      </ul>
+      <p class="dl"><a href="overview.pdf">研究開発課題の概要（PDF・1ページ）をダウンロード</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="use">
+  <div class="wrap">
+    <h2>こんな方に</h2>
+    <p class="lead">お立場によって、使い方が変わると考えています。</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>すでに社内で胚の試験をされている方</h3>
+        <p>置き換えではなく、<strong>足す</strong>使い方です。魚類の胚では見にくい骨格・四肢の形成を、同じ試験の流れの中で見られるようにします。すでに胚を扱う設備と人がいらっしゃるので、試していただく手間が小さくて済みます。</p>
+      </div>
+      <div class="card">
+        <h3>社内に試験の設備をお持ちでない方</h3>
+        <p>受託試験機関にお出しになる試験に、<strong>並行して付ける</strong>使い方です。御社の中の手間は増えません。哺乳類の試験の結果と並べてご覧いただけます。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">できること・できないこと</h3>
+    <div class="cc">
+      <div class="box yes">
+        <h3>できること</h3>
+        <ul>
+          <li>探索の段階で、次に進める候補を絞り込む材料を出す</li>
+          <li>四肢を含む形態の異常を、個体のまま捉える</li>
+          <li>異常が「いつ・どの段階で」起きたかを時系列で示す</li>
+          <li>受精卵をお届けして、御社で実施していただく</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>できないこと</h3>
+        <ul>
+          <li>規制申請に使う試験の代わりにすること</li>
+          <li>ヒトでの安全性を断定すること</li>
+          <li>商用サービスとしての提供（現在は共同研究として実施しています）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <h2>私たちが、現場の方に伺いたいこと</h2>
+    <p class="lead">次のような前提で考えています。実感と違っていれば、ぜひご指摘ください。</p>
+    <table class="hyp">
+      <tr><th>課題</th><td>後段の試験に進めてから問題が分かると、開発への影響が大きいのではないか</td></tr>
+      <tr><th>価値</th><td>その手前で、四肢を含む形態の異常を捉えられれば、判断が変わる場面があるのではないか</td></tr>
+      <tr><th>使い方</th><td>規制対応ではなく、社内の意思決定に使う形であれば取り入れやすいのではないか</td></tr>
+    </table>
+    <ul class="q">
+      <li>後段の試験で問題が分かったご経験はありますか</li>
+      <li>その判断の前に、あと何が分かっていれば結論が変わりましたか</li>
+      <li>このようなデータが手元にあっても社内で使えないとしたら、何が理由になりますか</li>
+    </ul>
+  </div>
+</section>
+
+<section class="soft" id="how">
+  <div class="wrap">
+    <h2>進め方と費用</h2>
+    <p class="lead">まずはお話を伺うところから始めます。実際に試すかどうかは、その後で構いません。</p>
+    <ol class="steps">
+      <li>現場の課題を伺う</li>
+      <li>使いどころを一緒に検討する</li>
+      <li>小規模な試行を設計する</li>
+      <li>契約・MTA の締結</li>
+      <li>共同研究として試行する</li>
+    </ol>
+    <p class="note">※ 受精卵をお届けする場合は、MTA（試料提供の取り決め）の締結が必要になります。</p>
+
+    <h3 class="sub">費用について</h3>
+    <div class="fee">
+      <p>費用は、試す化合物の数と、見ていただく項目で決まります。現在は共同研究として実施するため、大学の規程に沿った共同研究費としてお支払いいただく形になり、間接経費が加わります。</p>
+      <p>小規模な試行は、<strong>数十万円の規模から</strong>承っています。お話を伺ったうえで、お見積りをお出しします。</p>
+      <p>試行も費用をいただく形で行っています。無償での実施は承っていません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <h2>活動・出展</h2>
+    <p class="lead">展示会や学会で、お会いできる機会をお知らせします。</p>
+    <ul class="news">
+      <li><time>2027年3月</time><div><span class="tag plan">出展予定</span>日本農薬学会 第52回大会（3月22日〜24日・札幌コンベンションセンター）に出展します。</div></li>
+      <li><time>2027年1〜2月</time><div><span class="tag plan">出展予定</span>関西バイオビジネスマッチング2026（オンライン）に出展します。</div></li>
+      <li><time>2026年11月</time><div><span class="tag">発表</span>日本動物実験代替法学会 第39回大会（姫路）で、ポスター「イベリアトゲイモリを用いた3Rs研究基盤の構築」を発表しました。</div></li>
+      <li><time>2026年11月</time><div><span class="tag">出展</span>TSUNAGU 広島 2026 に出展しました。</div></li>
+      <li><time>2026年10月</time><div><span class="tag">出展</span>BioJapan 2026（パシフィコ横浜）に出展しました。</div></li>
+      <li><time>2026年10月</time><div><span class="tag">採択</span>PSI・GAPファンド Step1 に採択されました（2026年11月〜2027年10月）。</div></li>
+      <li><time>2026年2月</time><div><span class="tag">受賞</span>広島ベンチャーキャピタル賞を受賞しました。</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="soft team" id="team">
+  <div class="wrap">
+    <h2>チーム</h2>
+    <p class="lead">発生生物学・動物実験・AI の研究者による事業化チームです。</p>
+    <div class="grid g4">
+      <div class="card"><div class="aff">広島大学 両生類研究センター 教授</div><h3>林 利憲</h3><p>イベリアトゲイモリ研究。遺伝的にそろった家系を確立。</p></div>
+      <div class="card"><div class="aff">鳥取大学 研究推進機構 准教授</div><h3>大林 徹也</h3><p>動物実験施設の管理責任者。動物実験の適正化を推進。</p></div>
+      <div class="card"><div class="aff">鳥取大学医学部附属病院 助教</div><h3>才木 直史（代表）</h3><p>企業でのエンジニア経験を生かし、事業化を推進。</p></div>
+      <div class="card"><div class="aff">鳥取大学 大学院医学系研究科</div><h3>鏡山 虹介</h3><p>連続撮影の画像から形態を数値にする AI を開発。</p></div>
+    </div>
+    <ul class="refs">
+      <li>Saiki N, et al. <i>Yonago Acta Medica</i> 67(3):233-241, 2024</li>
+      <li>JSPS 科研費 23K11437「イベリアトゲイモリを毒性試験のモデル動物として活用するための基盤研究」</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>お問い合わせ</h2>
+    <p class="lead">次のいずれでも、フォームからお寄せください。</p>
+    <div class="choices">
+      <div><b>STEP 01</b>まずは概要を受け取りたい</div>
+      <div><b>STEP 02</b>15分ほどオンラインで話を聞いてみたい</div>
+      <div><b>STEP 03</b>試してみたい化合物がある</div>
+    </div>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc9j7_pD9DlIVgUSsxl5rpkc3BpK26Re1E0eUNY6shZty5zsA/viewform" target="_blank" rel="noopener">お問い合わせフォーム</a>
+    <p class="sub"><a href="overview.pdf">研究開発課題の概要（PDF・1ページ）をダウンロード</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Gap-Filler Bio.</strong>　研究者による事業化チーム</p>
+    <p>本活動は PSI・GAPファンド（Step1）の支援を受けています。</p>
+    <p>最終更新：2026年11月25日</p>
+  </div>
+</footer>
+
+</body>
+</html>
