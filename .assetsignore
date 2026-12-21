@@ -1,0 +1,5 @@
+# 確認用サイト（Cloudflare Workers）に上げないもの
+# GitHub Pages はこのファイルを見ないので、公開用には影響しない
+.git
+.gitignore
+.assetsignore
